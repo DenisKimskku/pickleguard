@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pickleguard"
-version = "1.0.0"
+version = "1.0.1"
 description = "Production-grade static analysis tool for detecting malicious Python pickle files"
 readme = "README.md"
 license = {text = "MIT"}
@@ -50,6 +50,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+lz4 = [
+    "lz4>=3.0"
+]
+all = [
+    "lz4>=3.0"
+]
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",

@@ -11,5 +11,5 @@ Protects ML pipelines from pickle-based attacks through:
 from pickle_scanner.core.scanner import PickleScanner, ScanResult
 from pickle_scanner.reporting.report import Finding, RiskLevel, ThreatScore
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["PickleScanner", "ScanResult", "Finding", "RiskLevel", "ThreatScore"]

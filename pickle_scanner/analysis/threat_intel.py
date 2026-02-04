@@ -674,6 +674,563 @@ CRITICAL_CALLABLES: Dict[Tuple[str, str], CallableRisk] = {
         "tempfile", "mktemp", RiskLevel.LOW,
         "Create temp filename", "file_access"
     ),
+
+    # =========================================================================
+    # PickleCloak paper gadgets (Table VI) — "The Art of Hide and Seek"
+    # arXiv:2508.19774
+    # =========================================================================
+
+    # --- ACE gadgets (Arbitrary Code Execution) - stdlib ---
+    ("cProfile", "run"): CallableRisk(
+        "cProfile", "run", RiskLevel.CRITICAL,
+        "Profile/execute code string", "code_execution"
+    ),
+    ("cProfile", "runctx"): CallableRisk(
+        "cProfile", "runctx", RiskLevel.CRITICAL,
+        "Profile/execute code in context", "code_execution"
+    ),
+    ("cProfile.Profile", "run"): CallableRisk(
+        "cProfile.Profile", "run", RiskLevel.CRITICAL,
+        "Profile/execute code string", "code_execution"
+    ),
+    ("cProfile.Profile", "runctx"): CallableRisk(
+        "cProfile.Profile", "runctx", RiskLevel.CRITICAL,
+        "Profile/execute code in context", "code_execution"
+    ),
+    ("cgitb", "lookup"): CallableRisk(
+        "cgitb", "lookup", RiskLevel.CRITICAL,
+        "Evaluate expression via cgitb", "code_execution"
+    ),
+    ("code", "InteractiveInterpreter.runcode"): CallableRisk(
+        "code", "InteractiveInterpreter.runcode", RiskLevel.CRITICAL,
+        "Execute code via interpreter", "code_execution"
+    ),
+    ("code.InteractiveInterpreter", "runcode"): CallableRisk(
+        "code.InteractiveInterpreter", "runcode", RiskLevel.CRITICAL,
+        "Execute code via interpreter", "code_execution"
+    ),
+    ("dataclasses", "_create_fn"): CallableRisk(
+        "dataclasses", "_create_fn", RiskLevel.CRITICAL,
+        "Create and exec function dynamically", "code_execution"
+    ),
+    ("distutils.spawn", "spawn"): CallableRisk(
+        "distutils.spawn", "spawn", RiskLevel.CRITICAL,
+        "Spawn external command", "command_execution"
+    ),
+    ("doctest", "debug_script"): CallableRisk(
+        "doctest", "debug_script", RiskLevel.CRITICAL,
+        "Execute script via doctest debugger", "code_execution"
+    ),
+    ("doctest", "_normalize_module"): CallableRisk(
+        "doctest", "_normalize_module", RiskLevel.CRITICAL,
+        "Import and execute module", "code_execution"
+    ),
+    ("idlelib.calltip", "get_entity"): CallableRisk(
+        "idlelib.calltip", "get_entity", RiskLevel.CRITICAL,
+        "Evaluate expression via IDLE", "code_execution"
+    ),
+    ("idlelib.run", "Executive.runcode"): CallableRisk(
+        "idlelib.run", "Executive.runcode", RiskLevel.CRITICAL,
+        "Execute code via IDLE runner", "code_execution"
+    ),
+    ("idlelib.run.Executive", "runcode"): CallableRisk(
+        "idlelib.run.Executive", "runcode", RiskLevel.CRITICAL,
+        "Execute code via IDLE runner", "code_execution"
+    ),
+    ("profile", "run"): CallableRisk(
+        "profile", "run", RiskLevel.CRITICAL,
+        "Profile/execute code string", "code_execution"
+    ),
+    ("profile", "runctx"): CallableRisk(
+        "profile", "runctx", RiskLevel.CRITICAL,
+        "Profile/execute code in context", "code_execution"
+    ),
+    ("profile.Profile", "run"): CallableRisk(
+        "profile.Profile", "run", RiskLevel.CRITICAL,
+        "Profile/execute code string", "code_execution"
+    ),
+    ("profile.Profile", "runctx"): CallableRisk(
+        "profile.Profile", "runctx", RiskLevel.CRITICAL,
+        "Profile/execute code in context", "code_execution"
+    ),
+    ("logging.config", "_resolve"): CallableRisk(
+        "logging.config", "_resolve", RiskLevel.CRITICAL,
+        "Resolve and import arbitrary dotted name", "code_execution"
+    ),
+    ("logging.config", "_install_handlers"): CallableRisk(
+        "logging.config", "_install_handlers", RiskLevel.CRITICAL,
+        "Install log handlers (can execute code)", "code_execution"
+    ),
+    ("pydoc", "pipepager"): CallableRisk(
+        "pydoc", "pipepager", RiskLevel.CRITICAL,
+        "Pipe text through shell command", "command_execution"
+    ),
+    ("pydoc", "importfile"): CallableRisk(
+        "pydoc", "importfile", RiskLevel.CRITICAL,
+        "Import and execute arbitrary file", "code_execution"
+    ),
+    ("pydoc", "locate"): CallableRisk(
+        "pydoc", "locate", RiskLevel.CRITICAL,
+        "Locate and import arbitrary object", "code_execution"
+    ),
+    ("pydoc", "safeimport"): CallableRisk(
+        "pydoc", "safeimport", RiskLevel.CRITICAL,
+        "Import arbitrary module", "code_execution"
+    ),
+    ("pydoc", "tempfilepager"): CallableRisk(
+        "pydoc", "tempfilepager", RiskLevel.CRITICAL,
+        "Write to temp file and execute pager", "command_execution"
+    ),
+    ("trace", "Trace.run"): CallableRisk(
+        "trace", "Trace.run", RiskLevel.CRITICAL,
+        "Trace/execute code", "code_execution"
+    ),
+    ("trace.Trace", "run"): CallableRisk(
+        "trace.Trace", "run", RiskLevel.CRITICAL,
+        "Trace/execute code", "code_execution"
+    ),
+    ("trace", "Trace.runctx"): CallableRisk(
+        "trace", "Trace.runctx", RiskLevel.CRITICAL,
+        "Trace/execute code in context", "code_execution"
+    ),
+    ("trace.Trace", "runctx"): CallableRisk(
+        "trace.Trace", "runctx", RiskLevel.CRITICAL,
+        "Trace/execute code in context", "code_execution"
+    ),
+    ("unittest.loader", "TestLoader._get_module_from_name"): CallableRisk(
+        "unittest.loader", "TestLoader._get_module_from_name", RiskLevel.CRITICAL,
+        "Import module by name", "code_execution"
+    ),
+    ("unittest.loader.TestLoader", "_get_module_from_name"): CallableRisk(
+        "unittest.loader.TestLoader", "_get_module_from_name", RiskLevel.CRITICAL,
+        "Import module by name", "code_execution"
+    ),
+    ("unittest.mock", "_importer"): CallableRisk(
+        "unittest.mock", "_importer", RiskLevel.CRITICAL,
+        "Import arbitrary module via mock", "code_execution"
+    ),
+    ("uuid", "_get_command_stdout"): CallableRisk(
+        "uuid", "_get_command_stdout", RiskLevel.CRITICAL,
+        "Execute shell command for UUID", "command_execution"
+    ),
+    ("_osx_support", "_read_output"): CallableRisk(
+        "_osx_support", "_read_output", RiskLevel.CRITICAL,
+        "Execute shell command (macOS)", "command_execution"
+    ),
+    ("asyncio.unix_events", "_UnixSubprocessTransport"): CallableRisk(
+        "asyncio.unix_events", "_UnixSubprocessTransport", RiskLevel.CRITICAL,
+        "Create subprocess transport", "command_execution"
+    ),
+    ("lib2to3.pgen2.grammar", "Grammar.loads"): CallableRisk(
+        "lib2to3.pgen2.grammar", "Grammar.loads", RiskLevel.CRITICAL,
+        "Deserialize grammar (pickle loads)", "code_execution"
+    ),
+    ("lib2to3.pgen2.grammar.Grammar", "loads"): CallableRisk(
+        "lib2to3.pgen2.grammar.Grammar", "loads", RiskLevel.CRITICAL,
+        "Deserialize grammar (pickle loads)", "code_execution"
+    ),
+    ("test.support", "PythonSymlink._call"): CallableRisk(
+        "test.support", "PythonSymlink._call", RiskLevel.CRITICAL,
+        "Execute Python via symlink", "command_execution"
+    ),
+    ("test.support.PythonSymlink", "_call"): CallableRisk(
+        "test.support.PythonSymlink", "_call", RiskLevel.CRITICAL,
+        "Execute Python via symlink", "command_execution"
+    ),
+    ("idlelib.autocomplete", "AutoComplete.get_entity"): CallableRisk(
+        "idlelib.autocomplete", "AutoComplete.get_entity", RiskLevel.CRITICAL,
+        "Evaluate expression via IDLE autocomplete", "code_execution"
+    ),
+    ("idlelib.autocomplete.AutoComplete", "get_entity"): CallableRisk(
+        "idlelib.autocomplete.AutoComplete", "get_entity", RiskLevel.CRITICAL,
+        "Evaluate expression via IDLE autocomplete", "code_execution"
+    ),
+    ("idlelib.debugobj", "ObjectTreeItem.SetText"): CallableRisk(
+        "idlelib.debugobj", "ObjectTreeItem.SetText", RiskLevel.CRITICAL,
+        "Evaluate expression via IDLE debugger", "code_execution"
+    ),
+    ("idlelib.debugobj.ObjectTreeItem", "SetText"): CallableRisk(
+        "idlelib.debugobj.ObjectTreeItem", "SetText", RiskLevel.CRITICAL,
+        "Evaluate expression via IDLE debugger", "code_execution"
+    ),
+
+    # --- NumPy ACE gadgets ---
+    ("numpy.f2py.capi_maps", "getinit"): CallableRisk(
+        "numpy.f2py.capi_maps", "getinit", RiskLevel.CRITICAL,
+        "Execute code via f2py init generation", "code_execution"
+    ),
+    ("numpy.f2py.crackfortran", "_eval_scalar"): CallableRisk(
+        "numpy.f2py.crackfortran", "_eval_scalar", RiskLevel.CRITICAL,
+        "Evaluate expression via f2py", "code_execution"
+    ),
+    ("numpy.f2py.crackfortran", "analyzevars"): CallableRisk(
+        "numpy.f2py.crackfortran", "analyzevars", RiskLevel.CRITICAL,
+        "Execute code via f2py variable analysis", "code_execution"
+    ),
+    ("numpy.f2py.crackfortran", "myeval"): CallableRisk(
+        "numpy.f2py.crackfortran", "myeval", RiskLevel.CRITICAL,
+        "Evaluate expression via f2py", "code_execution"
+    ),
+    ("numpy.f2py.crackfortran", "param_eval"): CallableRisk(
+        "numpy.f2py.crackfortran", "param_eval", RiskLevel.CRITICAL,
+        "Evaluate parameter expression via f2py", "code_execution"
+    ),
+    ("numpy.f2py.crackfortran", "vars2fortran"): CallableRisk(
+        "numpy.f2py.crackfortran", "vars2fortran", RiskLevel.CRITICAL,
+        "Execute code via f2py variable conversion", "code_execution"
+    ),
+    ("numpy.f2py.diagnose", "run_command"): CallableRisk(
+        "numpy.f2py.diagnose", "run_command", RiskLevel.CRITICAL,
+        "Execute shell command via f2py", "command_execution"
+    ),
+    ("numpy.f2py.capi_maps", "load_f2cmap_file"): CallableRisk(
+        "numpy.f2py.capi_maps", "load_f2cmap_file", RiskLevel.CRITICAL,
+        "Execute code via f2py map loading", "code_execution"
+    ),
+    ("numpy.distutils.cpuinfo", "command_by_line"): CallableRisk(
+        "numpy.distutils.cpuinfo", "command_by_line", RiskLevel.CRITICAL,
+        "Execute shell command for CPU info", "command_execution"
+    ),
+    ("numpy.distutils.cpuinfo", "command_info"): CallableRisk(
+        "numpy.distutils.cpuinfo", "command_info", RiskLevel.CRITICAL,
+        "Execute shell command for CPU info", "command_execution"
+    ),
+    ("numpy.distutils.cpuinfo", "getoutput"): CallableRisk(
+        "numpy.distutils.cpuinfo", "getoutput", RiskLevel.CRITICAL,
+        "Execute shell command and get output", "command_execution"
+    ),
+    ("numpy.distutils.exec_command", "_exec_command"): CallableRisk(
+        "numpy.distutils.exec_command", "_exec_command", RiskLevel.CRITICAL,
+        "Execute shell command via numpy", "command_execution"
+    ),
+    ("numpy.distutils.lib2def", "getnm"): CallableRisk(
+        "numpy.distutils.lib2def", "getnm", RiskLevel.CRITICAL,
+        "Execute nm command via numpy", "command_execution"
+    ),
+    ("numpy.distutils.misc_util", "get_cmd"): CallableRisk(
+        "numpy.distutils.misc_util", "get_cmd", RiskLevel.CRITICAL,
+        "Get and execute command", "command_execution"
+    ),
+    ("numpy.distutils.misc_util", "exec_mod_from_location"): CallableRisk(
+        "numpy.distutils.misc_util", "exec_mod_from_location", RiskLevel.CRITICAL,
+        "Execute module from file location", "code_execution"
+    ),
+    ("numpy.core", "_ufunc_reconstruct"): CallableRisk(
+        "numpy.core", "_ufunc_reconstruct", RiskLevel.CRITICAL,
+        "Reconstruct ufunc (can execute code)", "code_execution"
+    ),
+    ("numpy.core.fromnumeric", "_wrapfunc"): CallableRisk(
+        "numpy.core.fromnumeric", "_wrapfunc", RiskLevel.CRITICAL,
+        "Wrap and call arbitrary function", "code_execution"
+    ),
+    ("numpy.lib.utils", "_makenamedict"): CallableRisk(
+        "numpy.lib.utils", "_makenamedict", RiskLevel.CRITICAL,
+        "Import and inspect module", "code_execution"
+    ),
+    ("numpy.testing._private.utils", "measure"): CallableRisk(
+        "numpy.testing._private.utils", "measure", RiskLevel.CRITICAL,
+        "Execute code string for measurement", "code_execution"
+    ),
+    ("numpy.testing._private.utils", "runstring"): CallableRisk(
+        "numpy.testing._private.utils", "runstring", RiskLevel.CRITICAL,
+        "Execute code string", "code_execution"
+    ),
+    ("numpy.core.tests.test_multiarray", "TestPickling._loads"): CallableRisk(
+        "numpy.core.tests.test_multiarray", "TestPickling._loads", RiskLevel.CRITICAL,
+        "Pickle loads via numpy test", "deserialization"
+    ),
+    ("numpy.core.tests.test_multiarray.TestPickling", "_loads"): CallableRisk(
+        "numpy.core.tests.test_multiarray.TestPickling", "_loads", RiskLevel.CRITICAL,
+        "Pickle loads via numpy test", "deserialization"
+    ),
+
+    # --- SymPy ACE gadgets ---
+    ("sympy", "lazy_function"): CallableRisk(
+        "sympy", "lazy_function", RiskLevel.CRITICAL,
+        "Lazy import and call function", "code_execution"
+    ),
+    ("sympy", "sympify"): CallableRisk(
+        "sympy", "sympify", RiskLevel.CRITICAL,
+        "Parse and evaluate expression (uses eval)", "code_execution"
+    ),
+    ("sympy.parsing.sympy_parser", "eval_expr"): CallableRisk(
+        "sympy.parsing.sympy_parser", "eval_expr", RiskLevel.CRITICAL,
+        "Evaluate parsed expression", "code_execution"
+    ),
+    ("sympy.physics.mechanics.functions", "_sub_func"): CallableRisk(
+        "sympy.physics.mechanics.functions", "_sub_func", RiskLevel.CRITICAL,
+        "Execute substitution function", "code_execution"
+    ),
+    ("sympy.printing.tests.test_repr", "sT"): CallableRisk(
+        "sympy.printing.tests.test_repr", "sT", RiskLevel.CRITICAL,
+        "Evaluate expression via sympify", "code_execution"
+    ),
+    ("sympy.utilities.source", "get_class"): CallableRisk(
+        "sympy.utilities.source", "get_class", RiskLevel.CRITICAL,
+        "Import and return arbitrary class", "code_execution"
+    ),
+    ("sympy.utilities.lambdify", "lambdify"): CallableRisk(
+        "sympy.utilities.lambdify", "lambdify", RiskLevel.CRITICAL,
+        "Create callable from expression (uses eval)", "code_execution"
+    ),
+    ("sympy.utilities._compilation.compilation", "compile_run_strings"): CallableRisk(
+        "sympy.utilities._compilation.compilation", "compile_run_strings", RiskLevel.CRITICAL,
+        "Compile and run code strings", "code_execution"
+    ),
+    ("sympy.external.importtools", "import_module"): CallableRisk(
+        "sympy.external.importtools", "import_module", RiskLevel.CRITICAL,
+        "Import arbitrary module", "code_execution"
+    ),
+    ("sympy.external.tests.test_codegen", "try_run"): CallableRisk(
+        "sympy.external.tests.test_codegen", "try_run", RiskLevel.CRITICAL,
+        "Compile and run code", "code_execution"
+    ),
+    ("sympy.polys.monomials", "MonomialOps._build"): CallableRisk(
+        "sympy.polys.monomials", "MonomialOps._build", RiskLevel.CRITICAL,
+        "Build and exec monomial operations", "code_execution"
+    ),
+    ("sympy.polys.monomials.MonomialOps", "_build"): CallableRisk(
+        "sympy.polys.monomials.MonomialOps", "_build", RiskLevel.CRITICAL,
+        "Build and exec monomial operations", "code_execution"
+    ),
+    ("sympy.plotting.experimental_lambdify", "Lambdifier.__init__"): CallableRisk(
+        "sympy.plotting.experimental_lambdify", "Lambdifier.__init__", RiskLevel.CRITICAL,
+        "Create lambdifier (uses eval)", "code_execution"
+    ),
+    ("sympy.plotting.experimental_lambdify.Lambdifier", "__init__"): CallableRisk(
+        "sympy.plotting.experimental_lambdify.Lambdifier", "__init__", RiskLevel.CRITICAL,
+        "Create lambdifier (uses eval)", "code_execution"
+    ),
+
+    # --- Pandas ACE gadgets ---
+    ("pandas._version", "run_command"): CallableRisk(
+        "pandas._version", "run_command", RiskLevel.CRITICAL,
+        "Execute shell command for versioning", "command_execution"
+    ),
+
+    # --- File Write gadgets ---
+    ("uu", "decode"): CallableRisk(
+        "uu", "decode", RiskLevel.HIGH,
+        "Decode uuencoded file (arbitrary write)", "file_write"
+    ),
+    ("trace", "CoverageResults.write_results_file"): CallableRisk(
+        "trace", "CoverageResults.write_results_file", RiskLevel.HIGH,
+        "Write coverage results to arbitrary file", "file_write"
+    ),
+    ("trace.CoverageResults", "write_results_file"): CallableRisk(
+        "trace.CoverageResults", "write_results_file", RiskLevel.HIGH,
+        "Write coverage results to arbitrary file", "file_write"
+    ),
+    ("tracemalloc", "Snapshot.dump"): CallableRisk(
+        "tracemalloc", "Snapshot.dump", RiskLevel.HIGH,
+        "Dump memory snapshot to file", "file_write"
+    ),
+    ("tracemalloc.Snapshot", "dump"): CallableRisk(
+        "tracemalloc.Snapshot", "dump", RiskLevel.HIGH,
+        "Dump memory snapshot to file", "file_write"
+    ),
+    ("profile", "Profile.dump_stats"): CallableRisk(
+        "profile", "Profile.dump_stats", RiskLevel.HIGH,
+        "Dump profiler stats to file", "file_write"
+    ),
+    ("profile.Profile", "dump_stats"): CallableRisk(
+        "profile.Profile", "dump_stats", RiskLevel.HIGH,
+        "Dump profiler stats to file", "file_write"
+    ),
+    ("pipes", "Template.open_w"): CallableRisk(
+        "pipes", "Template.open_w", RiskLevel.HIGH,
+        "Open file for writing via pipe template", "file_write"
+    ),
+    ("pipes.Template", "open_w"): CallableRisk(
+        "pipes.Template", "open_w", RiskLevel.HIGH,
+        "Open file for writing via pipe template", "file_write"
+    ),
+    ("mailbox", "_create_carefully"): CallableRisk(
+        "mailbox", "_create_carefully", RiskLevel.HIGH,
+        "Create file carefully (arbitrary write)", "file_write"
+    ),
+    ("http.cookiejar", "LWPCookieJar.save"): CallableRisk(
+        "http.cookiejar", "LWPCookieJar.save", RiskLevel.HIGH,
+        "Save cookies to arbitrary file", "file_write"
+    ),
+    ("http.cookiejar.LWPCookieJar", "save"): CallableRisk(
+        "http.cookiejar.LWPCookieJar", "save", RiskLevel.HIGH,
+        "Save cookies to arbitrary file", "file_write"
+    ),
+    ("distutils.file_util", "_copy_file_contents"): CallableRisk(
+        "distutils.file_util", "_copy_file_contents", RiskLevel.HIGH,
+        "Copy file contents (arbitrary write)", "file_write"
+    ),
+    ("distutils.file_util", "write_file"): CallableRisk(
+        "distutils.file_util", "write_file", RiskLevel.HIGH,
+        "Write file (arbitrary write)", "file_write"
+    ),
+    ("xml.etree.ElementTree", "ElementTree.write"): CallableRisk(
+        "xml.etree.ElementTree", "ElementTree.write", RiskLevel.HIGH,
+        "Write XML to arbitrary file", "file_write"
+    ),
+    ("xml.etree.ElementTree.ElementTree", "write"): CallableRisk(
+        "xml.etree.ElementTree.ElementTree", "write", RiskLevel.HIGH,
+        "Write XML to arbitrary file", "file_write"
+    ),
+    ("numpy", "save"): CallableRisk(
+        "numpy", "save", RiskLevel.HIGH,
+        "Save array to arbitrary file", "file_write"
+    ),
+    ("numpy", "savez"): CallableRisk(
+        "numpy", "savez", RiskLevel.HIGH,
+        "Save arrays to arbitrary file", "file_write"
+    ),
+    ("numpy", "savez_compressed"): CallableRisk(
+        "numpy", "savez_compressed", RiskLevel.HIGH,
+        "Save compressed arrays to arbitrary file", "file_write"
+    ),
+    ("numpy", "savetxt"): CallableRisk(
+        "numpy", "savetxt", RiskLevel.HIGH,
+        "Save text to arbitrary file", "file_write"
+    ),
+    ("sympy.utilities.codegen", "CodeGen.write"): CallableRisk(
+        "sympy.utilities.codegen", "CodeGen.write", RiskLevel.HIGH,
+        "Write generated code to file", "file_write"
+    ),
+    ("sympy.utilities.codegen.CodeGen", "write"): CallableRisk(
+        "sympy.utilities.codegen.CodeGen", "write", RiskLevel.HIGH,
+        "Write generated code to file", "file_write"
+    ),
+
+    # --- File Read gadgets ---
+    ("_pyio", "_open_code_with_warning"): CallableRisk(
+        "_pyio", "_open_code_with_warning", RiskLevel.HIGH,
+        "Open code file for reading", "file_read"
+    ),
+    ("turtle", "config_dict"): CallableRisk(
+        "turtle", "config_dict", RiskLevel.HIGH,
+        "Read turtle config file", "file_read"
+    ),
+    ("doctest", "_load_testfile"): CallableRisk(
+        "doctest", "_load_testfile", RiskLevel.HIGH,
+        "Load test file contents", "file_read"
+    ),
+    ("pkgutil", "ImpLoader.get_data"): CallableRisk(
+        "pkgutil", "ImpLoader.get_data", RiskLevel.HIGH,
+        "Read arbitrary package data", "file_read"
+    ),
+    ("pkgutil.ImpLoader", "get_data"): CallableRisk(
+        "pkgutil.ImpLoader", "get_data", RiskLevel.HIGH,
+        "Read arbitrary package data", "file_read"
+    ),
+    ("pydoc", "_url_handler"): CallableRisk(
+        "pydoc", "_url_handler", RiskLevel.HIGH,
+        "Handle URL (can read files)", "file_read"
+    ),
+    ("pipes", "Template.open_r"): CallableRisk(
+        "pipes", "Template.open_r", RiskLevel.HIGH,
+        "Open file for reading via pipe template", "file_read"
+    ),
+    ("pipes.Template", "open_r"): CallableRisk(
+        "pipes.Template", "open_r", RiskLevel.HIGH,
+        "Open file for reading via pipe template", "file_read"
+    ),
+    ("shlex", "shlex.sourcehook"): CallableRisk(
+        "shlex", "shlex.sourcehook", RiskLevel.HIGH,
+        "Open source file via shlex", "file_read"
+    ),
+    ("shlex.shlex", "sourcehook"): CallableRisk(
+        "shlex.shlex", "sourcehook", RiskLevel.HIGH,
+        "Open source file via shlex", "file_read"
+    ),
+    ("argparse", "FileType.__call__"): CallableRisk(
+        "argparse", "FileType.__call__", RiskLevel.HIGH,
+        "Open arbitrary file via argparse", "file_read"
+    ),
+    ("argparse.FileType", "__call__"): CallableRisk(
+        "argparse.FileType", "__call__", RiskLevel.HIGH,
+        "Open arbitrary file via argparse", "file_read"
+    ),
+    ("fileinput", "hook_compressed"): CallableRisk(
+        "fileinput", "hook_compressed", RiskLevel.HIGH,
+        "Open compressed file for reading", "file_read"
+    ),
+    ("numpy", "memmap"): CallableRisk(
+        "numpy", "memmap", RiskLevel.HIGH,
+        "Memory-map arbitrary file", "file_read"
+    ),
+    ("numpy", "fromfile"): CallableRisk(
+        "numpy", "fromfile", RiskLevel.HIGH,
+        "Read data from arbitrary file", "file_read"
+    ),
+    ("numpy", "genfromtxt"): CallableRisk(
+        "numpy", "genfromtxt", RiskLevel.HIGH,
+        "Read text data from arbitrary file", "file_read"
+    ),
+    ("numpy", "loadtxt"): CallableRisk(
+        "numpy", "loadtxt", RiskLevel.HIGH,
+        "Load text from arbitrary file", "file_read"
+    ),
+    ("numpy", "DataSource.open"): CallableRisk(
+        "numpy", "DataSource.open", RiskLevel.HIGH,
+        "Open arbitrary data source", "file_read"
+    ),
+    ("numpy.DataSource", "open"): CallableRisk(
+        "numpy.DataSource", "open", RiskLevel.HIGH,
+        "Open arbitrary data source", "file_read"
+    ),
+    ("pandas", "read_csv"): CallableRisk(
+        "pandas", "read_csv", RiskLevel.HIGH,
+        "Read arbitrary CSV file", "file_read"
+    ),
+    ("pandas", "read_excel"): CallableRisk(
+        "pandas", "read_excel", RiskLevel.HIGH,
+        "Read arbitrary Excel file", "file_read"
+    ),
+    ("pandas", "read_json"): CallableRisk(
+        "pandas", "read_json", RiskLevel.HIGH,
+        "Read arbitrary JSON file", "file_read"
+    ),
+    ("pandas", "read_table"): CallableRisk(
+        "pandas", "read_table", RiskLevel.HIGH,
+        "Read arbitrary table file", "file_read"
+    ),
+
+    # --- Network gadgets ---
+    ("urllib.request", "URLopener.retrieve"): CallableRisk(
+        "urllib.request", "URLopener.retrieve", RiskLevel.HIGH,
+        "Retrieve URL (legacy opener)", "network"
+    ),
+    ("urllib.request.URLopener", "retrieve"): CallableRisk(
+        "urllib.request.URLopener", "retrieve", RiskLevel.HIGH,
+        "Retrieve URL (legacy opener)", "network"
+    ),
+    ("urllib.request", "URLopener.open"): CallableRisk(
+        "urllib.request", "URLopener.open", RiskLevel.HIGH,
+        "Open URL (legacy opener)", "network"
+    ),
+    ("urllib.request.URLopener", "open"): CallableRisk(
+        "urllib.request.URLopener", "open", RiskLevel.HIGH,
+        "Open URL (legacy opener)", "network"
+    ),
+    ("pandas", "read_pickle"): CallableRisk(
+        "pandas", "read_pickle", RiskLevel.CRITICAL,
+        "Deserialize pickle via pandas (can fetch URL)", "deserialization"
+    ),
+
+    # --- Helper gadgets (getattr equivalents) ---
+    ("xmlrpc.server", "resolve_dotted_attribute"): CallableRisk(
+        "xmlrpc.server", "resolve_dotted_attribute", RiskLevel.MEDIUM,
+        "Resolve dotted attribute path (getattr chain)", "introspection"
+    ),
+    ("unittest.mock", "_dot_lookup"): CallableRisk(
+        "unittest.mock", "_dot_lookup", RiskLevel.MEDIUM,
+        "Lookup dotted attribute path (getattr chain)", "introspection"
+    ),
+    ("lib2to3.fixer_util", "attr_chain"): CallableRisk(
+        "lib2to3.fixer_util", "attr_chain", RiskLevel.MEDIUM,
+        "Chain attribute access", "introspection"
+    ),
+    ("test.support", "get_attribute"): CallableRisk(
+        "test.support", "get_attribute", RiskLevel.MEDIUM,
+        "Get attribute from object (getattr wrapper)", "introspection"
+    ),
 }
 
 # Patterns for wildcard matching
@@ -705,6 +1262,12 @@ class ThreatDatabase:
             'call', 'check_call', 'check_output', 'run', 'Popen',
             'loads', 'load', 'urlopen', 'urlretrieve',
             '_run_code', '_run_module_code', 'run_module', 'run_path',
+            # PickleCloak paper gadget function names
+            'runcode', 'runctx', 'sympify', 'lambdify',
+            'pipepager', 'tempfilepager', 'importfile',
+            'run_command', '_exec_command', 'getoutput',
+            '_eval_scalar', 'myeval', 'param_eval',
+            'eval_expr', 'compile_run_strings',
         }
 
     def lookup(self, module: str, name: str) -> Optional[CallableRisk]:

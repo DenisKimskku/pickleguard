@@ -7,6 +7,7 @@ from pickle_scanner.formats.detector import (
 )
 from pickle_scanner.formats.pickle_parser import PickleParser, PickleStream
 from pickle_scanner.formats.torch_parser import TorchParser, TorchArchive
+from pickle_scanner.formats.joblib_parser import JoblibParser, JoblibResult
 
 __all__ = [
     "FileFormat",
@@ -16,4 +17,6 @@ __all__ = [
     "PickleStream",
     "TorchParser",
     "TorchArchive",
+    "JoblibParser",
+    "JoblibResult",
 ]

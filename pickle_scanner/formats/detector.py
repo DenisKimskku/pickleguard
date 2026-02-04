@@ -27,6 +27,10 @@ class FileFormat(Enum):
     NUMPY_NPY = auto()        # Numpy .npy
     NUMPY_NPZ = auto()        # Numpy .npz (ZIP)
     KERAS_H5 = auto()         # Keras HDF5
+    JOBLIB = auto()           # Joblib (raw or compressed pickle)
+    KERAS = auto()            # Keras .keras (ZIP with npz/npy)
+    TORCHSERVE_MAR = auto()   # TorchServe .mar (ZIP with model archive)
+    NEMO = auto()             # NeMo .nemo (tar with torch/joblib models)
 
 
 # File magic bytes
@@ -76,10 +80,28 @@ def detect_format_from_bytes(data: bytes, suffix: str = "") -> FormatInfo:
 
     suffix = suffix.lower()
 
+    # Check for Joblib by extension first (before magic bytes, since joblib
+    # compressed files share magic bytes with generic archives)
+    if suffix == '.joblib':
+        return _detect_joblib(data)
+
+    # Check for NeMo by extension (tar-based, possibly compressed)
+    if suffix == '.nemo':
+        return FormatInfo(FileFormat.NEMO, 0.9, "NeMo model archive")
+
     # Check magic bytes first
     for magic, fmt in MAGIC_BYTES.items():
         if data.startswith(magic):
             if fmt == FileFormat.PYTORCH_ZIP:
+                # Check for .keras extension (ZIP-based Keras format)
+                if suffix == '.keras':
+                    return _detect_keras(data)
+                # Check for .mar extension (TorchServe model archive)
+                if suffix == '.mar':
+                    return FormatInfo(
+                        FileFormat.TORCHSERVE_MAR, 0.9,
+                        "TorchServe model archive (ZIP)"
+                    )
                 return _analyze_zip(data, suffix)
             elif fmt == FileFormat.NUMPY_NPY:
                 return FormatInfo(FileFormat.NUMPY_NPY, 1.0, "NumPy array file")
@@ -143,7 +165,11 @@ def _analyze_zip(data: bytes, suffix: str) -> FormatInfo:
             return FormatInfo(FileFormat.UNKNOWN, 0.3, "ZIP archive without known ML patterns")
 
     except zipfile.BadZipFile:
-        return FormatInfo(FileFormat.UNKNOWN, 0.0, "Invalid ZIP file")
+        # Fail-closed: malformed ZIP with ZIP magic is suspicious
+        return FormatInfo(
+            FileFormat.UNKNOWN, 0.0,
+            "Invalid ZIP file (possible EOP evasion — has ZIP magic but fails parsing)"
+        )
 
 
 def _is_safetensors(data: bytes) -> bool:
@@ -221,6 +247,53 @@ def _detect_pickle(data: bytes) -> Optional[FormatInfo]:
         )
 
     return None
+
+
+def _detect_joblib(data: bytes) -> FormatInfo:
+    """Detect if data is a joblib file (raw or compressed pickle)."""
+    from pickle_scanner.formats.joblib_parser import detect_joblib_compression
+
+    compression = detect_joblib_compression(data)
+    if compression != 'none':
+        return FormatInfo(
+            FileFormat.JOBLIB, 0.85,
+            f"Joblib compressed pickle ({compression})"
+        )
+    # Could be raw pickle joblib — check pickle magic
+    pickle_info = _detect_pickle(data)
+    if pickle_info:
+        return FormatInfo(
+            FileFormat.JOBLIB, 0.7,
+            "Joblib raw pickle"
+        )
+    return FormatInfo(FileFormat.UNKNOWN, 0.0, "Not a recognized joblib format")
+
+
+def _detect_keras(data: bytes) -> FormatInfo:
+    """Detect if ZIP data is a Keras .keras file."""
+    import zipfile
+    import io
+
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            names = zf.namelist()
+            # Keras 3 .keras files contain model.weights.npz or similar
+            has_weights = any('weights' in n and n.endswith('.npz') for n in names)
+            has_config = any(n.endswith('.json') or 'config' in n for n in names)
+
+            if has_weights or has_config:
+                return FormatInfo(
+                    FileFormat.KERAS, 0.9,
+                    "Keras .keras format (ZIP with weights/config)"
+                )
+    except zipfile.BadZipFile:
+        return FormatInfo(
+            FileFormat.UNKNOWN, 0.0,
+            "Invalid ZIP file (possible EOP evasion)"
+        )
+
+    # Fall back to generic ZIP analysis
+    return _analyze_zip(data, '.keras')
 
 
 def is_safe_format(fmt: FileFormat) -> bool:
